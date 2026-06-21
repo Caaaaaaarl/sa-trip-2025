@@ -3,1093 +3,1658 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="South America — Aug 10 → Sep 29">
+<meta property="og:description" content="50 days. Colombia, Peru, Bolivia, Brazil. A trip we're actually going on.">
 <title>South America — Aug 10 → Sep 29</title>
 <style>
-  :root {
-    --bg: #F8F6F2;
-    --surface: #FFFFFF;
-    --surface2: #F4F2EE;
-    --border: #E4E0D8;
-    --text: #1A1714;
-    --muted: #7A756C;
-    --subtle: #B0AA9F;
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --bg:        #FAFAF8;
+  --surface:   #FFFFFF;
+  --border:    #E8E4DC;
+  --text:      #141210;
+  --muted:     #787268;
+  --subtle:    #B4AFA6;
+  --accent:    #C8880A;
+  --accent-dim:rgba(200,136,10,.1);
 
-    --col:  #1A7A48;
-    --peru: #6B3FA0;
-    --bol:  #C05F10;
-    --bra:  #1560A0;
-    --rio:  #B52B2B;
+  --col:   #1A7A48;
+  --peru:  #6B3FA0;
+  --bol:   #B85A0A;
+  --bra:   #1560A0;
+  --rio:   #B52B2B;
 
-    --col-dim:  rgba(26,122,72,.09);
-    --peru-dim: rgba(107,63,160,.09);
-    --bol-dim:  rgba(192,95,16,.09);
-    --bra-dim:  rgba(21,96,160,.09);
-    --rio-dim:  rgba(181,43,43,.09);
+  --col-dim:  rgba(26,122,72,.12);
+  --peru-dim: rgba(107,63,160,.12);
+  --bol-dim:  rgba(184,90,10,.12);
+  --bra-dim:  rgba(21,96,160,.12);
+  --rio-dim:  rgba(181,43,43,.12);
 
-    --gf: #C2185B;
-    --gf-dim: rgba(194,24,91,.08);
+  --gf:    #C2185B;
+  --gf-dim:rgba(194,24,91,.08);
+
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────
+   VIEWS
+───────────────────────────────────────── */
+#view-landing  { display: block; }
+#view-schedule { display: none; }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 64px;
+  overflow: hidden;
+  background: #1a1208;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1600&q=80');
+  background-size: cover;
+  background-position: center 40%;
+  opacity: .55;
+  transition: opacity 2s var(--ease);
+}
+
+.hero-bg.loaded { opacity: .6; }
+
+/* gradient: dark at bottom for text, lighter at top */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.05) 0%,
+    rgba(0,0,0,.1) 40%,
+    rgba(0,0,0,.72) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: .95;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: rgba(255,255,255,.75);
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,.2);
+}
+
+.hero-cta {
+  margin-left: auto;
+  background: #fff;
+  color: var(--text);
+  border: none;
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-cta:hover {
+  background: #F0EDE8;
+  transform: translateY(-1px);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,.4);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  animation: scrollBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+.hero-scroll svg { opacity: .4; }
+
+/* ─────────────────────────────────────────
+   ROUTE STRIP
+───────────────────────────────────────── */
+.route-strip {
+  background: var(--text);
+  color: #fff;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.route-stop {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.route-stop-name {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.route-stop-flag { font-size: 15px; }
+
+.route-arrow {
+  font-size: 11px;
+  color: rgba(255,255,255,.3);
+  padding: 0 10px;
+}
+
+/* ─────────────────────────────────────────
+   COUNTRY SECTION — landing intro
+───────────────────────────────────────── */
+.countries-intro {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 48px 32px;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  color: var(--text);
+  max-width: 560px;
+}
+
+/* ─────────────────────────────────────────
+   COUNTRY CARDS GRID
+───────────────────────────────────────── */
+.cards-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 48px 80px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 12px;
+}
+
+/* Colombia spans 5 cols, full 2 rows */
+.card:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; }
+/* Peru spans 4 cols, row 1 */
+.card:nth-child(2) { grid-column: 6 / 10; grid-row: 1 / 2; }
+/* Bolivia spans 3 cols, row 1 */
+.card:nth-child(3) { grid-column: 10 / 13; grid-row: 1 / 2; }
+/* Brazil spans 3 cols, row 2 */
+.card:nth-child(4) { grid-column: 6 / 9; grid-row: 2 / 3; }
+/* Rio spans 4 cols, row 2 */
+.card:nth-child(5) { grid-column: 9 / 13; grid-row: 2 / 3; }
+
+.card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #1a1208;
+}
+
+.card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform .6s var(--ease), opacity .4s var(--ease);
+  opacity: .7;
+}
+
+.card:hover .card-bg {
+  transform: scale(1.04);
+  opacity: .55;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.1) 60%);
+  border-radius: 8px;
+}
+
+.card-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.card-flag { font-size: 22px; margin-bottom: 8px; }
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.card:nth-child(1) .card-name { font-size: 32px; }
+
+.card-stops {
+  font-size: 12px;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 8px;
+}
+
+.card-dates {
+  font-size: 11px;
+  color: rgba(255,255,255,.45);
+  letter-spacing: 0.5px;
+}
+
+.card-arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: rgba(255,255,255,.7);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s, transform .2s;
+}
+
+.card:hover .card-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card backgrounds */
+.card-bg-col  { background-image: url('https://images.unsplash.com/photo-1585241645927-c7a8e5840c42?w=900&q=75'); }
+.card-bg-peru { background-image: url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=75'); }
+.card-bg-bol  { background-image: url('https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=800&q=75'); }
+.card-bg-bra  { background-image: url('https://images.unsplash.com/photo-1550471139-54cf8d3f0ac6?w=800&q=75'); }
+.card-bg-rio  { background-image: url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800&q=75'); }
+
+/* ─────────────────────────────────────────
+   BOTTOM CTA STRIP
+───────────────────────────────────────── */
+.cta-strip {
+  background: var(--text);
+  padding: 64px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cta-strip-left {}
+
+.cta-strip-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  margin-bottom: 10px;
+}
+
+.cta-strip-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.cta-strip-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 16px 36px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  transition: background .15s, transform .15s;
+  letter-spacing: 0.2px;
+}
+
+.cta-strip-btn:hover {
+  background: #B07808;
+  transform: translateY(-1px);
+}
+
+/* ─────────────────────────────────────────
+   SCHEDULE VIEW
+───────────────────────────────────────── */
+#view-schedule {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.schedule-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(250,250,248,.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  gap: 0;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  transition: color .15s;
+  margin-right: 32px;
+  flex-shrink: 0;
+}
+
+.back-btn:hover { color: var(--text); }
+
+.schedule-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+.snav-tab {
+  padding: 0 16px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.snav-tab:hover { color: var(--text); }
+.snav-tab.c-col  { border-color: var(--col);  color: var(--col); }
+.snav-tab.c-peru { border-color: var(--peru); color: var(--peru); }
+.snav-tab.c-bol  { border-color: var(--bol);  color: var(--bol); }
+.snav-tab.c-bra  { border-color: var(--bra);  color: var(--bra); }
+.snav-tab.c-rio  { border-color: var(--rio);  color: var(--rio); }
+
+/* ─────────────────────────────────────────
+   COUNTRY SECTION HEADERS
+───────────────────────────────────────── */
+.schedule-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+.country-section { }
+
+.country-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 52px 0 18px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+.ch-left { display: flex; align-items: center; gap: 16px; }
+
+.ch-flag { font-size: 36px; line-height: 1; }
+
+.ch-text {}
+
+.ch-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.ch-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+.ch-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ch-dates { font-size: 12px; color: var(--muted); }
+
+.weather-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(26,122,72,.1);
+  color: #1A7A48;
+}
+
+/* ─────────────────────────────────────────
+   DAY ROWS
+───────────────────────────────────────── */
+.day-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition: background .1s;
+}
+
+.day-row:hover { background: #FDFCF9; }
+
+.day-row.ac-col  { box-shadow: inset 3px 0 0 var(--col); }
+.day-row.ac-peru { box-shadow: inset 3px 0 0 var(--peru); }
+.day-row.ac-bol  { box-shadow: inset 3px 0 0 var(--bol); }
+.day-row.ac-bra  { box-shadow: inset 3px 0 0 var(--bra); }
+.day-row.ac-rio  { box-shadow: inset 3px 0 0 var(--rio); }
+
+.day-label-col {
+  padding: 20px 16px 20px 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dl-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 2px;
+}
+
+.dl-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.dl-date {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.day-body-col { padding: 20px 0 20px 28px; }
+
+.day-place {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.badge-must { background: rgba(181,43,43,.1); color: var(--rio); }
+.badge-opt  { background: rgba(21,96,160,.1); color: var(--bra); }
+.badge-gf   { background: var(--gf-dim); color: var(--gf); }
+
+.day-text {
+  font-size: 13.5px;
+  color: #4A4540;
+  line-height: 1.7;
+}
+
+.day-text p + p { margin-top: 7px; }
+
+.alt-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(21,96,160,.05);
+  border-left: 2px solid rgba(21,96,160,.2);
+  border-radius: 0 5px 5px 0;
+  font-size: 12.5px;
+  color: #2A5A80;
+  line-height: 1.55;
+}
+
+.alt-note strong {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bra);
+  margin-bottom: 3px;
+}
+
+/* ─────────────────────────────────────────
+   TRANSIT ROWS
+───────────────────────────────────────── */
+.transit-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  border-bottom: 1px solid var(--border);
+  background: #F5F3EF;
+  border-left: 3px dashed var(--border);
+}
+
+.transit-icon-col {
+  padding: 12px 16px 12px 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.transit-info {
+  padding: 12px 0 12px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.transit-route { font-size: 13px; font-weight: 600; color: var(--text); }
+
+.transit-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.ttag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+
+.ttag-mode { background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.ttag-dur  { background: rgba(26,106,80,.1); color: #1A6A50; }
+.ttag-cost { background: rgba(200,136,10,.1); color: #8A6A00; }
+
+/* ─────────────────────────────────────────
+   TIP + GF BANNER
+───────────────────────────────────────── */
+.tip-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  border-bottom: 1px solid var(--border);
+  background: #FFFDF5;
+}
+
+.tip-icon-col {
+  padding: 14px 16px 14px 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.tip-text {
+  padding: 14px 0 14px 28px;
+  font-size: 12.5px;
+  color: #7A6030;
+  line-height: 1.6;
+}
+
+.gf-banner {
+  border-bottom: 1px solid #F0C0D0;
+  border-left: 4px solid var(--gf);
+  background: linear-gradient(135deg, #FFF2F6 0%, #FFF8F2 100%);
+  padding: 24px 28px 24px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.gf-banner-icon { font-size: 36px; flex-shrink: 0; margin-top: 2px; }
+
+.gf-banner-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--gf);
+  letter-spacing: -0.3px;
+  margin-bottom: 5px;
+}
+
+.gf-banner-body { font-size: 13px; color: #8A3060; line-height: 1.6; }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+.schedule-footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+.sf-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  padding-top: 48px;
+  border-top: 1.5px solid var(--border);
+}
+
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.sf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.sf-card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sf-card-val {
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-content { padding: 0 24px; }
+  .hero-cta { display: none; }
+  .route-strip { padding: 16px 24px; }
+  .countries-intro { padding: 48px 24px 24px; }
+  .cards-grid {
+    padding: 16px 24px 48px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
   }
+  .card:nth-child(1) { grid-column: 1 / 3; grid-row: auto; height: 260px; }
+  .card:nth-child(2),
+  .card:nth-child(3),
+  .card:nth-child(4),
+  .card:nth-child(5) { grid-column: auto; grid-row: auto; height: 180px; }
+  .cta-strip { padding: 48px 24px; }
+  .schedule-topbar { padding: 0 16px; }
+  .schedule-main { padding: 0 16px 60px; }
+  .schedule-footer { padding: 0 16px 60px; }
+  .day-row, .transit-row, .tip-row { grid-template-columns: 76px 1fr; }
+  .day-body-col, .transit-info, .tip-text { padding-left: 16px; }
+  .day-label-col, .transit-icon-col, .tip-icon-col { padding-left: 12px; }
+  .dl-num { font-size: 24px; }
+  .gf-banner { padding: 18px; }
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+@media (max-width: 480px) {
+  .hero-title { font-size: 38px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .card:nth-child(1) { grid-column: 1; }
+  .card:nth-child(n) { height: 200px; }
+  .snav-tab { padding: 0 10px; font-size: 10px; }
+}
 
-  body {
-    font-family: 'SF Pro Text', -apple-system, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    padding: 52px 32px 36px;
-    max-width: 960px;
-    margin: 0 auto;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero-eyebrow {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .hero-title {
-    font-size: clamp(28px, 5vw, 46px);
-    font-weight: 700;
-    letter-spacing: -1.5px;
-    line-height: 1.05;
-    margin-bottom: 14px;
-    color: var(--text);
-  }
-
-  .hero-title span { color: var(--col); }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin-top: 20px;
-  }
-
-  .meta-item {
-    font-size: 13px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .meta-item strong { color: var(--text); }
-
-  /* ── COUNTRY NAV ── */
-  .country-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(248,246,242,.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 32px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .country-nav-inner {
-    display: flex;
-    max-width: 960px;
-    margin: 0 auto;
-  }
-
-  .nav-tab {
-    padding: 13px 18px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    color: var(--muted);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: color 0.15s;
-  }
-
-  .nav-tab:hover { color: var(--text); }
-  .nav-tab.col  { border-color: var(--col);  color: var(--col); }
-  .nav-tab.peru { border-color: var(--peru); color: var(--peru); }
-  .nav-tab.bol  { border-color: var(--bol);  color: var(--bol); }
-  .nav-tab.bra  { border-color: var(--bra);  color: var(--bra); }
-  .nav-tab.rio  { border-color: var(--rio);  color: var(--rio); }
-
-  /* ── MAIN ── */
-  .main { max-width: 960px; margin: 0 auto; padding: 0 32px 80px; }
-
-  /* ── SECTION HEADER ── */
-  .section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 44px 0 14px;
-    border-bottom: 2px solid var(--border);
-  }
-
-  .section-left { display: flex; align-items: center; gap: 12px; }
-
-  .section-flag { font-size: 28px; line-height: 1; }
-
-  .section-title-group {}
-  .section-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
-  .section-subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; }
-
-  .country-pill {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border-radius: 4px;
-  }
-
-  .pill-col  { background: var(--col-dim);  color: var(--col); }
-  .pill-peru { background: var(--peru-dim); color: var(--peru); }
-  .pill-bol  { background: var(--bol-dim);  color: var(--bol); }
-  .pill-bra  { background: var(--bra-dim);  color: var(--bra); }
-  .pill-rio  { background: var(--rio-dim);  color: var(--rio); }
-
-  .section-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .section-dates { font-size: 12px; color: var(--muted); }
-
-  .weather-tag {
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: 4px;
-    background: rgba(26,122,72,.1);
-    color: #1A7A48;
-    font-weight: 500;
-  }
-
-  /* ── DAY ROWS ── */
-  .day-block {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-    transition: background 0.1s;
-  }
-
-  .day-block:hover { background: #FDFCF9; }
-
-  /* country accent on left edge via box shadow */
-  .day-block.c-col  { box-shadow: inset 3px 0 0 var(--col); }
-  .day-block.c-peru { box-shadow: inset 3px 0 0 var(--peru); }
-  .day-block.c-bol  { box-shadow: inset 3px 0 0 var(--bol); }
-  .day-block.c-bra  { box-shadow: inset 3px 0 0 var(--bra); }
-  .day-block.c-rio  { box-shadow: inset 3px 0 0 var(--rio); }
-
-  .day-label {
-    padding: 18px 16px 18px 16px;
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-
-  .day-tag {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--subtle);
-    margin-bottom: 2px;
-  }
-
-  .day-num {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1;
-    color: var(--text);
-  }
-
-  .day-date {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-    font-weight: 500;
-  }
-
-  .day-body { padding: 18px 0 18px 24px; }
-
-  .day-location {
-    font-size: 15px;
-    font-weight: 600;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-    color: var(--text);
-  }
-
-  .must-badge {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgba(181,43,43,.1);
-    color: var(--rio);
-  }
-
-  .alt-badge {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: rgba(21,96,160,.1);
-    color: var(--bra);
-  }
-
-  .gf-badge {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border-radius: 3px;
-    background: var(--gf-dim);
-    color: var(--gf);
-  }
-
-  .day-activity {
-    font-size: 13.5px;
-    color: #4A4540;
-    line-height: 1.65;
-  }
-
-  .day-activity p + p { margin-top: 7px; }
-
-  .alt-block {
-    margin-top: 11px;
-    padding: 9px 14px;
-    background: rgba(21,96,160,.05);
-    border-left: 2px solid rgba(21,96,160,.25);
-    border-radius: 0 5px 5px 0;
-    font-size: 12.5px;
-    color: #2A6090;
-    line-height: 1.55;
-  }
-
-  .alt-block strong {
-    color: var(--bra);
-    font-size: 10px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 2px;
-  }
-
-  /* ── TRANSIT ── */
-  .transit-strip {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-    border-left: 3px dashed var(--border);
-  }
-
-  .transit-label-col {
-    padding: 11px 16px 11px 12px;
-    border-right: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  .transit-body {
-    padding: 11px 0 11px 24px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px 16px;
-    align-items: center;
-  }
-
-  .transit-route { font-size: 13px; font-weight: 600; width: 100%; }
-
-  .transit-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-
-  .t-pill {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 500;
-  }
-
-  .t-pill.mode { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
-  .t-pill.cost { color: #7A5E00; background: rgba(180,140,0,.1); }
-  .t-pill.dur  { color: #1A6A50; background: rgba(26,106,80,.1); }
-
-  /* ── TIP BOX ── */
-  .tip-box {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    border-bottom: 1px solid var(--border);
-    background: #FFFDF5;
-  }
-
-  .tip-label-col {
-    padding: 13px 16px 13px 16px;
-    border-right: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-  }
-
-  .tip-body {
-    padding: 13px 0 13px 24px;
-    font-size: 12.5px;
-    color: #7A6030;
-    line-height: 1.55;
-  }
-
-  /* ── GIRLFRIEND ARRIVAL BANNER ── */
-  .gf-banner {
-    margin: 0;
-    padding: 22px 24px 22px 28px;
-    background: linear-gradient(135deg, #FFF0F5 0%, #FFF8F0 100%);
-    border-bottom: 1px solid #F0C0D0;
-    border-left: 4px solid var(--gf);
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .gf-banner-icon {
-    font-size: 32px;
-    line-height: 1;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .gf-banner-content {}
-
-  .gf-banner-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--gf);
-    letter-spacing: -0.3px;
-    margin-bottom: 4px;
-  }
-
-  .gf-banner-sub {
-    font-size: 13px;
-    color: #8A4060;
-    line-height: 1.55;
-  }
-
-  /* ── FOOTER ── */
-  .footer {
-    margin-top: 52px;
-    padding: 28px 0 0;
-    border-top: 2px solid var(--border);
-  }
-
-  .footer-title {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 10px;
-  }
-
-  .footer-item {
-    padding: 15px;
-    background: var(--surface);
-    border-radius: 8px;
-    border: 1px solid var(--border);
-  }
-
-  .footer-item-label {
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
-
-  .footer-item-val { font-size: 13px; font-weight: 500; line-height: 1.65; }
-
-  [id] { scroll-margin-top: 52px; }
-
-  @media (max-width: 600px) {
-    .hero, .main { padding-left: 16px; padding-right: 16px; }
-    .country-nav { padding: 0 16px; }
-    .day-block, .transit-strip, .tip-box { grid-template-columns: 70px 1fr; }
-    .day-body, .transit-body, .tip-body { padding-left: 14px; }
-    .day-label, .transit-label-col, .tip-label-col { padding-left: 12px; padding-right: 10px; }
-    .day-num { font-size: 22px; }
-    .gf-banner { padding: 18px 16px; }
-  }
+[id] { scroll-margin-top: 58px; }
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <div class="hero-eyebrow">Backpacking Route · 50 Days</div>
-  <h1 class="hero-title">South America<br><span>Aug 10 → Sep 29</span></h1>
-  <div class="hero-meta">
-    <div class="meta-item">🇨🇴 <strong>Colombia</strong> · Aug 10–19</div>
-    <div class="meta-item">🇵🇪 <strong>Peru</strong> · Aug 20–Sep 1</div>
-    <div class="meta-item">🇧🇴 <strong>Bolivia</strong> · Sep 2–10</div>
-    <div class="meta-item">🇧🇷 <strong>Brazil</strong> · Sep 11–18</div>
-    <div class="meta-item">🌴 <strong>Rio + Arraial</strong> · Sep 19–29</div>
-  </div>
-</div>
+<!-- ══════════════════════════════════
+     LANDING VIEW
+══════════════════════════════════ -->
+<div id="view-landing">
 
-<nav class="country-nav">
-  <div class="country-nav-inner">
-    <a href="#colombia" class="nav-tab col"><span>🇨🇴</span> Colombia</a>
-    <a href="#peru"     class="nav-tab peru"><span>🇵🇪</span> Peru</a>
-    <a href="#bolivia"  class="nav-tab bol"><span>🇧🇴</span> Bolivia</a>
-    <a href="#brazil"   class="nav-tab bra"><span>🇧🇷</span> Brazil</a>
-    <a href="#rio"      class="nav-tab rio"><span>🌴</span> Rio &amp; Arraial</a>
-  </div>
-</nav>
-
-<div class="main">
-
-<!-- ══════════ COLOMBIA ══════════ -->
-<div id="colombia">
-  <div class="section-header">
-    <div class="section-left">
-      <span class="section-flag">🇨🇴</span>
-      <div class="section-title-group">
-        <div class="section-title">Colombia</div>
-        <div class="section-subtitle">Cartagena · Medellín · Salento</div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Aug 10 — Sep 29, 2025</p>
+      <h1 class="hero-title">South<br><em>America</em></h1>
+      <div class="hero-meta-row">
+        <div class="hero-stat">
+          <span class="hero-stat-num">50</span>
+          <span class="hero-stat-label">Days</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">4</span>
+          <span class="hero-stat-label">Countries</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">15+</span>
+          <span class="hero-stat-label">Stops</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">~€5k</span>
+          <span class="hero-stat-label">Budget</span>
+        </div>
+        <button class="hero-cta" onclick="showSchedule()">
+          See the full plan
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </div>
-    <div class="section-right">
-      <span class="section-dates">Aug 10–19 · 10 days</span>
-      <span class="weather-tag">✓ Dry season</span>
+    <div class="hero-scroll">
+      scroll
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- ROUTE STRIP -->
+  <div class="route-strip">
+    <div class="route-stop"><span class="route-stop-flag">🇩🇪</span><span class="route-stop-name">Munich</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🇨🇴</span><span class="route-stop-name">Colombia</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🇵🇪</span><span class="route-stop-name">Peru</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🇧🇴</span><span class="route-stop-name">Bolivia</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🇧🇷</span><span class="route-stop-name">Brazil</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🌴</span><span class="route-stop-name">Rio de Janeiro</span></div>
+    <div class="route-arrow">→</div>
+    <div class="route-stop"><span class="route-stop-flag">🇩🇪</span><span class="route-stop-name">Home</span></div>
+  </div>
+
+  <!-- COUNTRIES INTRO -->
+  <div class="countries-intro">
+    <p class="section-eyebrow">The route</p>
+    <h2 class="section-heading">Four countries, one direction. North to south, coast to altitude to coast.</h2>
+  </div>
+
+  <!-- COUNTRY CARDS -->
+  <div class="cards-grid">
+    <div class="card" onclick="showSchedule('colombia')">
+      <div class="card-bg card-bg-col"></div>
+      <div class="card-content">
+        <div class="card-flag">🇨🇴</div>
+        <div class="card-name">Colombia</div>
+        <div class="card-stops">Cartagena · Medellín · Salento</div>
+        <div class="card-dates">Aug 10 – 19 · 10 days</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <div class="card" onclick="showSchedule('peru')">
+      <div class="card-bg card-bg-peru"></div>
+      <div class="card-content">
+        <div class="card-flag">🇵🇪</div>
+        <div class="card-name">Peru</div>
+        <div class="card-stops">Cusco · Machu Picchu · Puno</div>
+        <div class="card-dates">Aug 20 – Sep 1 · 13 days</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <div class="card" onclick="showSchedule('bolivia')">
+      <div class="card-bg card-bg-bol"></div>
+      <div class="card-content">
+        <div class="card-flag">🇧🇴</div>
+        <div class="card-name">Bolivia</div>
+        <div class="card-stops">La Paz · Death Road · Uyuni</div>
+        <div class="card-dates">Sep 1 – 10 · 10 days</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <div class="card" onclick="showSchedule('brazil')">
+      <div class="card-bg card-bg-bra"></div>
+      <div class="card-content">
+        <div class="card-flag">🇧🇷</div>
+        <div class="card-name">Brazil</div>
+        <div class="card-stops">Iguazú · Paraty · Ilha Grande</div>
+        <div class="card-dates">Sep 8 – 18 · 11 days</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </div>
+
+    <div class="card" onclick="showSchedule('rio')">
+      <div class="card-bg card-bg-rio"></div>
+      <div class="card-content">
+        <div class="card-flag">🌴</div>
+        <div class="card-name">Rio + Arraial</div>
+        <div class="card-stops">Rio de Janeiro · Arraial do Cabo</div>
+        <div class="card-dates">Sep 17 – 29 · Together ♥</div>
+      </div>
+      <div class="card-arrow">↗</div>
     </div>
   </div>
 
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">1</div><div class="day-date">Aug 10</div></div>
-    <div class="day-body">
-      <div class="day-location">Cartagena — arrive</div>
-      <div class="day-activity"><p>Land at Rafael Núñez (CTG). Stay in <strong>Getsemaní</strong> — half the price of the walled city, better street-art scene, easier to meet people. Walk the neighbourhood in the evening, cold Águila beer in Plaza Trinidad.</p></div>
+  <!-- BOTTOM CTA -->
+  <div class="cta-strip">
+    <div class="cta-strip-left">
+      <p class="cta-strip-eyebrow">Day by day</p>
+      <p class="cta-strip-title">Every day planned.<br>Every bus, every hike, every sunset.</p>
     </div>
+    <button class="cta-strip-btn" onclick="showSchedule()">
+      Open full itinerary
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
 
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">2</div><div class="day-date">Aug 11</div></div>
-    <div class="day-body">
-      <div class="day-location">Cartagena — walled city + Castillo</div>
-      <div class="day-activity"><p>Morning: walled city walk — Plaza de Bolívar, Cathedral, <strong>Castillo San Felipe de Barajas</strong>. Afternoon: Getsemaní street art, Barrio Centro. Sunset from the city walls.</p></div>
-    </div>
+</div><!-- /view-landing -->
+
+
+<!-- ══════════════════════════════════
+     SCHEDULE VIEW
+══════════════════════════════════ -->
+<div id="view-schedule">
+
+  <!-- TOP BAR -->
+  <div class="schedule-topbar">
+    <button class="back-btn" onclick="showLanding()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L6 8l4 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back
+    </button>
+    <nav class="schedule-nav">
+      <a href="#s-colombia" class="snav-tab c-col">🇨🇴 Colombia</a>
+      <a href="#s-peru"     class="snav-tab c-peru">🇵🇪 Peru</a>
+      <a href="#s-bolivia"  class="snav-tab c-bol">🇧🇴 Bolivia</a>
+      <a href="#s-brazil"   class="snav-tab c-bra">🇧🇷 Brazil</a>
+      <a href="#s-rio"      class="snav-tab c-rio">🌴 Rio &amp; Arraial</a>
+    </nav>
   </div>
 
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">3</div><div class="day-date">Aug 12</div></div>
-    <div class="day-body">
-      <div class="day-location">Islas del Rosario <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>Day trip to coral reef archipelago — snorkeling, hammocks, turquoise Caribbean water. Book the 8am boat the night before (~$25). Back by 5pm.</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Playa Blanca on Barú island — cheaper (~$15), longer beach, less snorkeling. Good swap if budget is tight.</div>
-    </div>
-  </div>
+  <div class="schedule-main">
 
-  <div class="transit-strip">
-    <div class="transit-label-col">✈️</div>
-    <div class="transit-body">
-      <div class="transit-route">Cartagena (CTG) → Medellín (MDE)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Flight · JetSMART or Avianca</span>
-        <span class="t-pill dur">⏱ 1h 15m</span>
-        <span class="t-pill cost">💰 $30–60</span>
+  <!-- ═══ COLOMBIA ═══ -->
+  <div id="s-colombia" class="country-section">
+    <div class="country-header">
+      <div class="ch-left">
+        <span class="ch-flag">🇨🇴</span>
+        <div class="ch-text">
+          <div class="ch-title">Colombia</div>
+          <div class="ch-subtitle">Cartagena · Medellín · Salento</div>
+        </div>
+      </div>
+      <div class="ch-right">
+        <span class="ch-dates">Aug 10–19 · 10 days</span>
+        <span class="weather-pill">✓ Dry season</span>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">4</div><div class="day-date">Aug 13</div></div>
-    <div class="day-body">
-      <div class="day-location">Medellín — arrive</div>
-      <div class="day-activity"><p>Check into El Poblado or Laureles. Walk Parque Lleras and Provenza street — good food, outdoor bars. Rest early.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">5</div><div class="day-date">Aug 14</div></div>
-    <div class="day-body">
-      <div class="day-location">Medellín — Comuna 13 <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>Metro + cable car to <strong>Comuna 13</strong> — one of the most remarkable urban transformations anywhere. Massive murals, outdoor escalators through the hillside. 2h walking tour for context (~$15). Afternoon: Plaza Botero (73 sculptures, free).</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">6</div><div class="day-date">Aug 15</div></div>
-    <div class="day-body">
-      <div class="day-location">Guatapé day trip <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>2h bus from Terminal del Sur (~$5 each way). Climb <strong>El Peñól</strong> — 740 steps up a 200m granite monolith, 360° view over the reservoir and its 200+ islands. Lunch in Guatapé village (colourful bas-relief painted houses on every building).</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Half-day ATV / quad bike tour into the Andean hills around Medellín. ~$50, better for adrenaline seekers who've done Guatapé before.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">7</div><div class="day-date">Aug 16</div></div>
-    <div class="day-body">
-      <div class="day-location">Medellín — free day</div>
-      <div class="day-activity"><p>Museo de Antioquia (Botero originals, ~$5). Pablo Escobar tour if you want the full history — controversial, genuinely illuminating, most hostels organise it. Evening: El Poblado nightlife is among the best in South America.</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Medellín → Salento (via Armenia)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · Terminal del Sur, then jeep from Armenia</span>
-        <span class="t-pill dur">⏱ 7–8h</span>
-        <span class="t-pill cost">💰 ~$8–10</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">1</div><div class="dl-date">Aug 10</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Cartagena — arrive</div>
+        <div class="day-text"><p>Land at Rafael Núñez (CTG). Stay in <strong>Getsemaní</strong> — half the price of the walled city, better street-art scene. Walk the neighbourhood in the evening, cold Águila beer in Plaza Trinidad.</p></div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">8</div><div class="day-date">Aug 17</div></div>
-    <div class="day-body">
-      <div class="day-location">Salento — arrive</div>
-      <div class="day-activity"><p>Leave Medellín 6am, arrive midday. Colourful main street (Calle Real), coffee at a local finca café. Hike up to <strong>Alto de la Cruz</strong> viewpoint (15 min, free) for sunset over coffee-country hills.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">9</div><div class="day-date">Aug 18</div></div>
-    <div class="day-body">
-      <div class="day-location">Valle de Cocora hike <span class="must-badge">Highlight</span></div>
-      <div class="day-activity"><p>Full-day loop through <strong>Valle de Cocora</strong>: wax palms up to 60m (world's tallest), cloud forest, hummingbird sanctuary at Finca Acaime. 6–8h, moderate. Jeep from Salento plaza at 6am (~$2).</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Morning coffee farm tour (~$12–15, tasting included) + afternoon in Filandia or Jardín village if hiking isn't the mood.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-col">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">10</div><div class="day-date">Aug 19</div></div>
-    <div class="day-body">
-      <div class="day-location">Salento — coffee farm + depart</div>
-      <div class="day-activity"><p>Morning coffee finca tour before leaving (~$12). Buy beans to take home — seriously good here. Afternoon bus to Pereira, fly Pereira → Bogotá → Cusco. Arrive Cusco evening or next morning.</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">✈️</div>
-    <div class="transit-body">
-      <div class="transit-route">Pereira (PEI) → Bogotá (BOG) → Cusco (CUZ)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">2 flights · book as one itinerary</span>
-        <span class="t-pill dur">⏱ ~7h total</span>
-        <span class="t-pill cost">💰 ~$180–260 · book 6+ weeks ahead</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">2</div><div class="dl-date">Aug 11</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Cartagena — walled city + Castillo</div>
+        <div class="day-text"><p>Walled city walking tour — Plaza de Bolívar, Cathedral, <strong>Castillo San Felipe de Barajas</strong>. Afternoon: Getsemaní street art. Sunset from the city walls.</p></div>
       </div>
     </div>
-  </div>
 
-  <div class="tip-box">
-    <div class="tip-label-col">⚠️</div>
-    <div class="tip-body"><strong>Book before you leave home:</strong> Salkantay Trek (any Cusco agency or online) + Machu Picchu entry ticket (machupicchu.gob.pe, ~$50). Inca Trail permits for August are sold out months in advance — Salkantay is the right call and many prefer it.</div>
-  </div>
-</div>
-
-<!-- ══════════ PERU ══════════ -->
-<div id="peru">
-  <div class="section-header">
-    <div class="section-left">
-      <span class="section-flag">🇵🇪</span>
-      <div class="section-title-group">
-        <div class="section-title">Peru</div>
-        <div class="section-subtitle">Cusco · Sacred Valley · Machu Picchu · Puno</div>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">3</div><div class="dl-date">Aug 12</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Islas del Rosario <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>Day trip to the coral reef archipelago — snorkeling, hammocks, turquoise Caribbean water. Book the 8am boat the night before (~$25). Back by 5pm.</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Playa Blanca on Barú island — cheaper (~$15), longer beach, less snorkeling.</div>
       </div>
     </div>
-    <div class="section-right">
-      <span class="section-dates">Aug 20–Sep 1 · 13 days</span>
-      <span class="weather-tag">✓ Peak dry season</span>
-    </div>
-  </div>
 
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">11–12</div><div class="day-date">Aug 20–21</div></div>
-    <div class="day-body">
-      <div class="day-location">Cusco — acclimatize (3,400m)</div>
-      <div class="day-activity">
-        <p>Do not rush. Two easy days: <strong>Plaza de Armas</strong>, Qorikancha Inca sun temple ($15), San Pedro market, small museums. Coca tea constantly. No alcohol day one.</p>
-        <p>Day 2: ruins circuit outside Cusco — Sacsayhuamán, Q'enqo, Tambomachay (~$20 taxi round trip or on foot).</p>
+    <div class="transit-row">
+      <div class="transit-icon-col">✈️</div>
+      <div class="transit-info">
+        <div class="transit-route">Cartagena (CTG) → Medellín (MDE)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">JetSMART or Avianca</span>
+          <span class="ttag ttag-dur">⏱ 1h 15m</span>
+          <span class="ttag ttag-cost">💰 $30–60</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">13</div><div class="day-date">Aug 22</div></div>
-    <div class="day-body">
-      <div class="day-location">Sacred Valley — full day <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>Shared minivan from Cusco (~$15/person): <strong>Pisac market + hilltop ruins</strong> (best artisan market in the Andes), <strong>Moray</strong> (concentric Inca agricultural terraces — genuinely surreal), <strong>Maras salt terraces</strong>, <strong>Ollantaytambo fortress</strong> (still an active community). Full and worth every stop.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">14–17</div><div class="day-date">Aug 23–26</div></div>
-    <div class="day-body">
-      <div class="day-location">Salkantay Trek — 4 days <span class="must-badge">Highlight of trip</span></div>
-      <div class="day-activity">
-        <p><strong>Day 1:</strong> Cusco → Soraypampa camp (4,200m). High Andean grassland, glacier views, cold camp, incredible stars.</p>
-        <p><strong>Day 2:</strong> Cross <strong>Salkantay Pass</strong> (4,600m — hardest day), massive glacier panorama, descend into cloud forest.</p>
-        <p><strong>Day 3:</strong> Lush valley, tropical vegetation, hot springs at Santa Teresa. Night in Aguas Calientes.</p>
-        <p><strong>Day 4:</strong> First bus up to <strong>Machu Picchu</strong> at 5am, 3–4h exploring the site. Train back to Cusco afternoon (~$45 Expedition class). Book via any Cusco agency. ~€250–320 all-in.</p>
-      </div>
-      <div class="alt-block"><strong>Alternative</strong> Skip the trek — take the train Cusco → Aguas Calientes (~$45 each way) for a 2-day Machu Picchu visit without camping. Faster, cheaper, less spectacular.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">18</div><div class="day-date">Aug 27</div></div>
-    <div class="day-body">
-      <div class="day-location">Cusco — rest day</div>
-      <div class="day-activity"><p>Legs will be wrecked. Good food, Chocolate Museum, Museo Histórico Regional. Prep for Rainbow Mountain early start.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">19</div><div class="day-date">Aug 28</div></div>
-    <div class="day-body">
-      <div class="day-location">Rainbow Mountain (Vinicunca) <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>Day trip — 3h drive each way, summit at 5,200m. Striped geological layers look completely unreal. 4am bus departure, back by 6pm. ~$25 including transport and guide from any hostel. Go slow — altitude will be felt even if you're fully acclimatised.</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Humantay Lake — easier, shorter, 4,200m, equally photogenic. Better if altitude still feels rough after the trek.</div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Cusco → Puno · Inka Express "Route of the Sun"</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Tourist bus · 5 guided stops + buffet lunch included</span>
-        <span class="t-pill dur">⏱ ~10h (full scenic day)</span>
-        <span class="t-pill cost">💰 ~$35–45</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">4</div><div class="dl-date">Aug 13</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Medellín — arrive</div>
+        <div class="day-text"><p>Check into El Poblado or Laureles. Walk Parque Lleras and Provenza street — good food, outdoor bars. Rest early.</p></div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">20</div><div class="day-date">Aug 29</div></div>
-    <div class="day-body">
-      <div class="day-location">Cusco → Puno via Inka Express</div>
-      <div class="day-activity"><p>Depart 7am. Stops: Andahuaylillas church ("Sistine Chapel of the Americas"), Raqchi Inca temple, La Raya pass (4,335m, highest point), Pucara museum. Arrive Puno ~5pm. Eat and sleep early — boat leaves early tomorrow.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">21</div><div class="day-date">Aug 30</div></div>
-    <div class="day-body">
-      <div class="day-location">Lake Titicaca — Uros + Taquile</div>
-      <div class="day-activity"><p>Morning boat to <strong>Uros floating reed islands</strong> — families living on man-made totora reed islands, a 1,000-year tradition. Afternoon: <strong>Taquile Island</strong> for traditional textiles and quieter community life. Full-day tour ~$20, back by 6pm.</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Overnight homestay on Amantani Island — more remote, more authentic, adds one night. Worth it if time allows.</div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Puno → Copacabana (Bolivia border)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · border crossing at Yunguyo (easy stamp, no visa)</span>
-        <span class="t-pill dur">⏱ ~3h</span>
-        <span class="t-pill cost">💰 ~$5–8</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">5</div><div class="dl-date">Aug 14</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Medellín — Comuna 13 <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>Metro + cable car to <strong>Comuna 13</strong> — one of the most remarkable urban transformations anywhere. Massive murals, outdoor escalators through the hillside. 2h walking tour for context (~$15). Afternoon: Plaza Botero (73 sculptures, free).</p></div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-peru">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">22</div><div class="day-date">Aug 31</div></div>
-    <div class="day-body">
-      <div class="day-location">Copacabana + Isla del Sol <span class="must-badge">Don't miss</span></div>
-      <div class="day-activity"><p>Arrive morning. Boat straight to <strong>Isla del Sol</strong> (~$4) — sacred Inca birthplace of the sun god. Ridge hike north-to-south along the Inca path, reed-boat communities, stunning lake views. Back to Copacabana by 5pm. Hike Cerro Calvario for sunset (30 min).</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Copacabana → La Paz</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · splits at Tiquina Strait — you cross by small boat, bus goes on a barge</span>
-        <span class="t-pill dur">⏱ 3.5h</span>
-        <span class="t-pill cost">💰 ~$3–5</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">6</div><div class="dl-date">Aug 15</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Guatapé day trip <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>2h bus from Terminal del Sur (~$5 each way). Climb <strong>El Peñól</strong> — 740 steps up a 200m granite monolith, 360° view over the reservoir and 200+ islands. Lunch in Guatapé village.</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Half-day ATV tour into the Andean hills. ~$50.</div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- ══════════ BOLIVIA ══════════ -->
-<div id="bolivia">
-  <div class="section-header">
-    <div class="section-left">
-      <span class="section-flag">🇧🇴</span>
-      <div class="section-title-group">
-        <div class="section-title">Bolivia</div>
-        <div class="section-subtitle">La Paz · Death Road · Uyuni</div>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">7</div><div class="dl-date">Aug 16</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Medellín — free day</div>
+        <div class="day-text"><p>Museo de Antioquia (Botero originals, ~$5). Optional Pablo Escobar tour. Evening: El Poblado nightlife — some of the best in South America.</p></div>
       </div>
     </div>
-    <div class="section-right">
-      <span class="section-dates">Sep 1–10 · 10 days</span>
-      <span class="weather-tag">✓ Dry · Cold nights</span>
-    </div>
-  </div>
 
-  <div class="day-block c-bol">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">23</div><div class="day-date">Sep 1</div></div>
-    <div class="day-body">
-      <div class="day-location">La Paz — arrive (3,600m)</div>
-      <div class="day-activity"><p>Arrive midday. Ride the <strong>Teleférico cable car</strong> across the city (3 bolivianos = ~€0.40 per ride, 10 lines). Walk the <strong>Witches' Market</strong> — dried llama fetuses, coca leaves, potions. Jaén Street for colonial architecture. Sleep early, altitude is real.</p></div>
-    </div>
-  </div>
-
-  <div class="day-block c-bol">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">24</div><div class="day-date">Sep 2</div></div>
-    <div class="day-body">
-      <div class="day-location">Death Road — mountain biking <span class="must-badge">Highlight</span></div>
-      <div class="day-activity"><p><strong>Yungas Road</strong>: 64km downhill from 4,700m to 1,200m through cloud forest. Former world's most dangerous road. Half-day, guided, all gear included. Go with <strong>Gravity Bolivia</strong> or <strong>Barracuda</strong> — better bikes and safety record matters. Back in La Paz by 5pm. ~$60–80.</p></div>
-      <div class="alt-block"><strong>Alternative</strong> Skip biking: Valle de la Luna (eroded clay spires, 30-min taxi, $3) + El Alto open-air market (one of South America's largest). Saves money, no adrenaline required.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-bol">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">25</div><div class="day-date">Sep 3</div></div>
-    <div class="day-body">
-      <div class="day-location">La Paz — explore + depart evening</div>
-      <div class="day-activity"><p>Museo Nacional de Etnografía y Folklore. <strong>Valle de la Luna</strong> by taxi (afternoon). If budget allows: dinner at Gustu or Ali Pacha (~$30 tasting menu — world-class Bolivian cuisine, genuinely remarkable). Evening: overnight bus to Uyuni.</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">La Paz → Uyuni (overnight)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · Todo Turismo or El Dorado (use reputable company)</span>
-        <span class="t-pill dur">⏱ ~10h overnight</span>
-        <span class="t-pill cost">💰 ~$15–20</span>
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Medellín → Salento (via Armenia)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus + jeep from Armenia</span>
+          <span class="ttag ttag-dur">⏱ 7–8h</span>
+          <span class="ttag ttag-cost">💰 ~$8–10</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-bol">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">26–28</div><div class="day-date">Sep 4–6</div></div>
-    <div class="day-body">
-      <div class="day-location">Salar de Uyuni — 3-day tour <span class="must-badge">Unmissable</span></div>
-      <div class="day-activity">
-        <p><strong>Day 1 (Sep 4):</strong> Train Cemetery, Colchani village, <strong>Salar de Uyuni</strong> (10,500 km² of white salt — the world's largest), perspective photos, Isla Incahuasi giant cacti. Night in salt hotel.</p>
-        <p><strong>Day 2 (Sep 5):</strong> <strong>Laguna Colorada</strong> (blood-red lake, flamingos), <strong>Salvador Dalí Desert</strong> (rock formations that literally look like Dalí paintings), Sol de Mañana geysers (4,850m), hot springs.</p>
-        <p><strong>Day 3 (Sep 6):</strong> Laguna Verde (acid-green lake against white volcanoes), more high-altitude lakes, return to Uyuni. Book in Uyuni town on arrival. ~$100–130 all-in.</p>
-      </div>
-      <div class="alt-block"><strong>Cold warning</strong> Temperatures drop to -10°C or lower overnight. Pack a proper down or merino layer — the jeep has blankets but not enough. This is non-negotiable kit.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-bol">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">29</div><div class="day-date">Sep 7</div></div>
-    <div class="day-body">
-      <div class="day-location">Potosí <span class="alt-badge">Optional</span></div>
-      <div class="day-activity"><p>3h bus from Uyuni (~$5). UNESCO World Heritage city — once the richest place on earth due to the Cerro Rico silver mine. Active mines you can visit, remarkable colonial architecture. One night is enough. Skip if tight on time and fly straight to Brazil from La Paz.</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">✈️</div>
-    <div class="transit-body">
-      <div class="transit-route">La Paz (LPB) → Foz do Iguaçu (IGU)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Flight · 1–2 stops via São Paulo or Santa Cruz</span>
-        <span class="t-pill dur">⏱ ~10–12h total</span>
-        <span class="t-pill cost">💰 ~$200–350 · book 6+ weeks ahead</span>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">8</div><div class="dl-date">Aug 17</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Salento — arrive</div>
+        <div class="day-text"><p>Leave Medellín 6am, arrive midday. Walk colourful Calle Real. Hike <strong>Alto de la Cruz</strong> viewpoint (15 min, free) for sunset over coffee-country hills.</p></div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- ══════════ BRAZIL ══════════ -->
-<div id="brazil">
-  <div class="section-header">
-    <div class="section-left">
-      <span class="section-flag">🇧🇷</span>
-      <div class="section-title-group">
-        <div class="section-title">Brazil</div>
-        <div class="section-subtitle">Iguazú Falls · Paraty · Ilha Grande</div>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">9</div><div class="dl-date">Aug 18</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Valle de Cocora hike <span class="badge badge-must">Highlight</span></div>
+        <div class="day-text"><p>Full-day loop — wax palms up to 60m (world's tallest), cloud forest, hummingbird sanctuary at Finca Acaime. 6–8h, moderate. Jeep from Salento plaza at 6am (~$2).</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Morning coffee farm tour (~$12–15) + afternoon in Filandia village.</div>
       </div>
     </div>
-    <div class="section-right">
-      <span class="section-dates">Sep 8–18 · 11 days</span>
-      <span class="weather-tag">✓ Spring, warm and clearing</span>
-    </div>
-  </div>
 
-  <div class="day-block c-bra">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">30–32</div><div class="day-date">Sep 8–10</div></div>
-    <div class="day-body">
-      <div class="day-location">Iguazú Falls — both sides <span class="must-badge">Top 3 of trip</span></div>
-      <div class="day-activity">
-        <p><strong>Sep 8 — Brazilian side:</strong> panoramic view of all 275 falls at once. Best for photography. Entrance ~R$130 (~$25). Stay in Foz do Iguaçu town.</p>
-        <p><strong>Sep 9 — Argentine side:</strong> 20-min bus across the border. Walkways take you right into the falls — <strong>Devil's Throat</strong> is an 82m horseshoe drop and you will get completely soaked. A fundamentally different experience to the Brazilian side. Don't skip this. Entrance ~$25.</p>
-        <p><strong>Sep 10:</strong> Itaipu Dam visit (optional, world's second-largest hydroelectric dam) or morning relax before flying out.</p>
+    <div class="day-row ac-col">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">10</div><div class="dl-date">Aug 19</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Salento — coffee farm + depart</div>
+        <div class="day-text"><p>Morning coffee finca tour (~$12). Buy beans to take home. Afternoon bus to Pereira, fly Pereira → Bogotá → Cusco.</p></div>
       </div>
     </div>
-  </div>
 
-  <div class="transit-strip">
-    <div class="transit-label-col">✈️🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Foz do Iguaçu (IGU) → São Paulo (GRU) → Paraty (bus)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Flight + bus</span>
-        <span class="t-pill dur">⏱ 1h flight + 5h bus</span>
-        <span class="t-pill cost">💰 ~$50 flight + $15 bus</span>
+    <div class="transit-row">
+      <div class="transit-icon-col">✈️</div>
+      <div class="transit-info">
+        <div class="transit-route">Pereira (PEI) → Bogotá (BOG) → Cusco (CUZ)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">2 flights · book as one itinerary</span>
+          <span class="ttag ttag-dur">⏱ ~7h total</span>
+          <span class="ttag ttag-cost">💰 ~$180–260 · book 6+ weeks ahead</span>
+        </div>
       </div>
+    </div>
+
+    <div class="tip-row">
+      <div class="tip-icon-col">⚠️</div>
+      <div class="tip-text"><strong>Book before leaving home:</strong> Salkantay Trek + Machu Picchu entry (machupicchu.gob.pe, ~$50). Inca Trail permits for August are sold out — Salkantay is the right call.</div>
     </div>
   </div>
 
-  <div class="day-block c-bra">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">33–34</div><div class="day-date">Sep 11–12</div></div>
-    <div class="day-body">
-      <div class="day-location">Paraty — 2 days <span class="must-badge">Romantic stop</span></div>
-      <div class="day-activity">
-        <p>One of Brazil's most beautiful colonial towns. Cobblestone streets, whitewashed churches, cars banned in the historic centre (it floods at high tide). Atlantic forest behind, ocean in front.</p>
-        <p><strong>Day 1:</strong> walk the old town, kayak in the bay, cachaça tasting at a local distillery.</p>
-        <p><strong>Day 2:</strong> boat trip to secluded bay beaches (~$15 shared schooner). Best beaches within 30 min of town. Afternoon: hike toward Cachoeira da Pedra Branca if energy allows.</p>
+  <!-- ═══ PERU ═══ -->
+  <div id="s-peru" class="country-section">
+    <div class="country-header">
+      <div class="ch-left">
+        <span class="ch-flag">🇵🇪</span>
+        <div class="ch-text">
+          <div class="ch-title">Peru</div>
+          <div class="ch-subtitle">Cusco · Sacred Valley · Machu Picchu · Puno</div>
+        </div>
       </div>
-      <div class="alt-block"><strong>Note</strong> Cut to 2 days (from 3 in earlier plan). Paraty is small — 2 days covers it well. The saved day goes to Ilha Grande.</div>
+      <div class="ch-right">
+        <span class="ch-dates">Aug 20–Sep 1 · 13 days</span>
+        <span class="weather-pill">✓ Peak dry season</span>
+      </div>
     </div>
-  </div>
 
-  <div class="transit-strip">
-    <div class="transit-label-col">⛵</div>
-    <div class="transit-body">
-      <div class="transit-route">Paraty → Angra dos Reis → Ilha Grande (ferry)</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus + ferry</span>
-        <span class="t-pill dur">⏱ ~3h total</span>
-        <span class="t-pill cost">💰 ~$15</span>
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">11–12</div><div class="dl-date">Aug 20–21</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Cusco — acclimatize (3,400m)</div>
+        <div class="day-text">
+          <p>Two easy days. <strong>Plaza de Armas</strong>, Qorikancha Inca temple ($15), San Pedro market. Drink coca tea constantly. No alcohol day one.</p>
+          <p>Day 2: ruins circuit — Sacsayhuamán, Q'enqo, Tambomachay (~$20 taxi round trip).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">13</div><div class="dl-date">Aug 22</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Sacred Valley — full day <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>Shared minivan from Cusco (~$15/person): <strong>Pisac market + hilltop ruins</strong>, <strong>Moray</strong> (concentric Inca terraces), <strong>Maras salt flats</strong>, <strong>Ollantaytambo fortress</strong>. Full and worth every stop.</p></div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">14–17</div><div class="dl-date">Aug 23–26</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Salkantay Trek — 4 days <span class="badge badge-must">Highlight of trip</span></div>
+        <div class="day-text">
+          <p><strong>Day 1:</strong> Cusco → Soraypampa camp (4,200m). Glacier views, incredible stars.</p>
+          <p><strong>Day 2:</strong> Cross <strong>Salkantay Pass</strong> (4,600m), descend into cloud forest.</p>
+          <p><strong>Day 3:</strong> Tropical valley, hot springs at Santa Teresa. Night in Aguas Calientes.</p>
+          <p><strong>Day 4:</strong> First bus up to <strong>Machu Picchu</strong> at 5am. Train back to Cusco afternoon. ~€250–320 all-in.</p>
+        </div>
+        <div class="alt-note"><strong>Alternative</strong>Train Cusco → Aguas Calientes (~$45 each way) for a 2-day Machu Picchu visit without trekking.</div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">18</div><div class="dl-date">Aug 27</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Cusco — rest day</div>
+        <div class="day-text"><p>Legs will be wrecked. Good food, Chocolate Museum, Museo Histórico Regional.</p></div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">19</div><div class="dl-date">Aug 28</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rainbow Mountain (Vinicunca) <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>Summit at 5,200m. Striped geological layers look completely unreal. 4am departure, back by 6pm. ~$25 including transport and guide. Go slow — altitude is brutal even when acclimatized.</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Humantay Lake — easier (4,200m), equally photogenic. Better if altitude still feels rough.</div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Cusco → Puno · Inka Express "Route of the Sun"</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Tourist bus · 5 guided stops + buffet lunch</span>
+          <span class="ttag ttag-dur">⏱ ~10h scenic day</span>
+          <span class="ttag ttag-cost">💰 ~$35–45</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">20</div><div class="dl-date">Aug 29</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Cusco → Puno via Inka Express</div>
+        <div class="day-text"><p>Depart 7am. Stops: Andahuaylillas church, Raqchi temple, La Raya pass (4,335m), Pucara museum. Arrive Puno ~5pm.</p></div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">21</div><div class="dl-date">Aug 30</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Lake Titicaca — Uros + Taquile</div>
+        <div class="day-text"><p>Morning boat to <strong>Uros floating reed islands</strong> — families living on man-made totora reed islands, a 1,000-year tradition. Afternoon: <strong>Taquile Island</strong> for traditional textiles. Full-day tour ~$20.</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Overnight homestay on Amantani Island — more remote, more authentic.</div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Puno → Copacabana (Bolivia border)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus · border crossing at Yunguyo</span>
+          <span class="ttag ttag-dur">⏱ ~3h</span>
+          <span class="ttag ttag-cost">💰 ~$5–8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-peru">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">22</div><div class="dl-date">Aug 31</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Copacabana + Isla del Sol <span class="badge badge-must">Don't miss</span></div>
+        <div class="day-text"><p>Arrive morning, boat straight to <strong>Isla del Sol</strong> (~$4) — sacred Inca birthplace of the sun god. Ridge hike north-to-south, stunning lake views. Back by 5pm, hike Cerro Calvario for sunset.</p></div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Copacabana → La Paz</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus · splits at Tiquina Strait — you cross by boat</span>
+          <span class="ttag ttag-dur">⏱ 3.5h</span>
+          <span class="ttag ttag-cost">💰 ~$3–5</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="day-block c-bra">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">35–38</div><div class="day-date">Sep 13–16</div></div>
-    <div class="day-body">
-      <div class="day-location">Ilha Grande — 4 days <span class="must-badge">Best beach stop</span></div>
-      <div class="day-activity">
-        <p>Car-free island with Atlantic rainforest and some of Brazil's most beautiful beaches. September is ideal — 24°C, uncrowded.</p>
-        <p><strong>Day 1 (Sep 13):</strong> Hike to <strong>Lopes Mendes</strong> (90 min through forest, one of Brazil's top beaches). Stay all day.</p>
-        <p><strong>Day 2 (Sep 14):</strong> Lagoa Verde boat tour + snorkeling. Optional: bioluminescent bay at night if scheduled.</p>
-        <p><strong>Day 3 (Sep 15):</strong> Hike Pico do Papagaio (980m, big views over the whole island). Or easier: Praia do Aventureiro beach on the south coast.</p>
-        <p><strong>Day 4 (Sep 16):</strong> Final swim at Abraão village beach, hammock, pack for Rio.</p>
+  <!-- ═══ BOLIVIA ═══ -->
+  <div id="s-bolivia" class="country-section">
+    <div class="country-header">
+      <div class="ch-left">
+        <span class="ch-flag">🇧🇴</span>
+        <div class="ch-text">
+          <div class="ch-title">Bolivia</div>
+          <div class="ch-subtitle">La Paz · Death Road · Salar de Uyuni</div>
+        </div>
+      </div>
+      <div class="ch-right">
+        <span class="ch-dates">Sep 1–10 · 10 days</span>
+        <span class="weather-pill">✓ Dry · Cold nights</span>
+      </div>
+    </div>
+
+    <div class="day-row ac-bol">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">23</div><div class="dl-date">Sep 1</div></div>
+      <div class="day-body-col">
+        <div class="day-place">La Paz — arrive (3,600m)</div>
+        <div class="day-text"><p>Ride the <strong>Teleférico cable car</strong> across the city (~€0.40 a ride). Walk the <strong>Witches' Market</strong> — dried llama fetuses, coca leaves, potions. Sleep early.</p></div>
+      </div>
+    </div>
+
+    <div class="day-row ac-bol">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">24</div><div class="dl-date">Sep 2</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Death Road — mountain biking <span class="badge badge-must">Highlight</span></div>
+        <div class="day-text"><p><strong>Yungas Road</strong>: 64km downhill from 4,700m to 1,200m through cloud forest. Half-day guided, all gear included. Go with <strong>Gravity Bolivia</strong> or <strong>Barracuda</strong>. ~$60–80.</p></div>
+        <div class="alt-note"><strong>Alternative</strong>Valle de la Luna (eroded clay spires, 30-min taxi, $3) + El Alto open-air market.</div>
+      </div>
+    </div>
+
+    <div class="day-row ac-bol">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">25</div><div class="dl-date">Sep 3</div></div>
+      <div class="day-body-col">
+        <div class="day-place">La Paz — explore + depart evening</div>
+        <div class="day-text"><p>Museo Nacional de Etnografía. <strong>Valle de la Luna</strong> by taxi. Evening overnight bus to Uyuni.</p></div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">La Paz → Uyuni (overnight)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus · Todo Turismo or El Dorado</span>
+          <span class="ttag ttag-dur">⏱ ~10h overnight</span>
+          <span class="ttag ttag-cost">💰 ~$15–20</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-bol">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">26–28</div><div class="dl-date">Sep 4–6</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Salar de Uyuni — 3-day tour <span class="badge badge-must">Unmissable</span></div>
+        <div class="day-text">
+          <p><strong>Day 1:</strong> Train Cemetery, <strong>Salar de Uyuni</strong> (10,500 km² of white salt), perspective photos, Isla Incahuasi giant cacti.</p>
+          <p><strong>Day 2:</strong> <strong>Laguna Colorada</strong> (blood-red lake, flamingos), <strong>Salvador Dalí Desert</strong>, Sol de Mañana geysers (4,850m), hot springs.</p>
+          <p><strong>Day 3:</strong> Laguna Verde (acid-green lake against white volcanoes), return to Uyuni. ~$100–130 all-in.</p>
+        </div>
+        <div class="alt-note"><strong>Cold warning</strong>Temperatures drop to -10°C overnight. Pack a real down layer — non-negotiable.</div>
+      </div>
+    </div>
+
+    <div class="day-row ac-bol">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">29</div><div class="dl-date">Sep 7</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Potosí <span class="badge badge-opt">Optional</span></div>
+        <div class="day-text"><p>3h bus from Uyuni (~$5). Former richest city on earth, still-active silver mines, remarkable colonial architecture. One night is enough. Skip if tight on time.</p></div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">✈️</div>
+      <div class="transit-info">
+        <div class="transit-route">La Paz (LPB) → Foz do Iguaçu (IGU)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Flight · 1–2 stops via São Paulo or Santa Cruz</span>
+          <span class="ttag ttag-dur">⏱ ~10–12h total</span>
+          <span class="ttag ttag-cost">💰 ~$200–350 · book ahead</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="transit-strip">
-    <div class="transit-label-col">⛵</div>
-    <div class="transit-body">
-      <div class="transit-route">Ilha Grande → Rio de Janeiro</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Ferry + bus</span>
-        <span class="t-pill dur">⏱ ~3h</span>
-        <span class="t-pill cost">💰 ~$15</span>
+  <!-- ═══ BRAZIL ═══ -->
+  <div id="s-brazil" class="country-section">
+    <div class="country-header">
+      <div class="ch-left">
+        <span class="ch-flag">🇧🇷</span>
+        <div class="ch-text">
+          <div class="ch-title">Brazil</div>
+          <div class="ch-subtitle">Iguazú Falls · Paraty · Ilha Grande</div>
+        </div>
+      </div>
+      <div class="ch-right">
+        <span class="ch-dates">Sep 8–18 · 11 days</span>
+        <span class="weather-pill">✓ Spring, warm and clearing</span>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- ══════════ RIO + ARRAIAL ══════════ -->
-<div id="rio">
-  <div class="section-header">
-    <div class="section-left">
-      <span class="section-flag">🌴</span>
-      <div class="section-title-group">
-        <div class="section-title">Rio de Janeiro + Arraial do Cabo</div>
-        <div class="section-subtitle">10 days with your girlfriend</div>
+    <div class="day-row ac-bra">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">30–32</div><div class="dl-date">Sep 8–10</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Iguazú Falls — both sides <span class="badge badge-must">Top 3 of trip</span></div>
+        <div class="day-text">
+          <p><strong>Sep 8 — Brazilian side:</strong> panoramic view of all 275 falls. Best for photography. ~$25 entry.</p>
+          <p><strong>Sep 9 — Argentine side:</strong> 20-min bus across the border. Walkways go right into <strong>Devil's Throat</strong> (82m drop). You will get soaked. Don't skip this. ~$25 entry.</p>
+          <p><strong>Sep 10:</strong> Itaipu Dam visit (optional) or relax before next bus.</p>
+        </div>
       </div>
     </div>
-    <div class="section-right">
-      <span class="section-dates">Sep 17–29 · Fly home Sep 29</span>
-      <span class="weather-tag">✓ Best time of year</span>
-    </div>
-  </div>
 
-  <div class="gf-banner">
-    <div class="gf-banner-icon">✈️💕</div>
-    <div class="gf-banner-content">
-      <div class="gf-banner-title">She arrives — Sep 17</div>
-      <div class="gf-banner-sub">She flies into Rio (GIG or SDU). You're coming from Ilha Grande. Meet in Ipanema, check into your room in <strong>Leblon or Ipanema</strong> (safer and more relaxed than Copacabana for the two of you). From here: Rio highlights first → Arraial do Cabo for 4 beach days → back to Rio for the finale → fly home together Sep 29.</div>
-    </div>
-  </div>
-
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">39–40</div><div class="day-date">Sep 17–18</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio de Janeiro — arrive + landmarks <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity">
-        <p><strong>Sep 17:</strong> You arrive from Ilha Grande, she arrives by flight. Meet in Ipanema. Sunset walk on the beach. Dinner at <strong>Garota de Ipanema</strong> — the bar that inspired the song.</p>
-        <p><strong>Sep 18:</strong> Morning <strong>Christ the Redeemer</strong> (book timed entry online — queue without a ticket is brutal). Afternoon <strong>Sugarloaf Mountain</strong> cable car. Sunset over Guanabara Bay from the top.</p>
+    <div class="transit-row">
+      <div class="transit-icon-col">✈️🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Foz do Iguaçu (IGU) → São Paulo → Paraty (bus)</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Flight + bus</span>
+          <span class="ttag ttag-dur">⏱ 1h flight + 5h bus</span>
+          <span class="ttag ttag-cost">💰 ~$50 flight + $15 bus</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">41</div><div class="day-date">Sep 19</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio — Santa Teresa + Lapa <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity"><p>Morning tram to <strong>Santa Teresa</strong> — bohemian hillside neighbourhood, galleries, great coffee. <strong>Selarón Steps</strong> (iconic colourful mosaic staircase). Afternoon beach at Ipanema. Evening: <strong>Lapa</strong> — arched aqueduct, live samba clubs, outdoor bar street. Go Thu–Sat for the full atmosphere.</p></div>
-    </div>
-  </div>
-
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Rio → Arraial do Cabo</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · Rodoviária Novo Rio, change at Cabo Frio</span>
-        <span class="t-pill dur">⏱ ~3h</span>
-        <span class="t-pill cost">💰 ~$10–12 each</span>
+    <div class="day-row ac-bra">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">33–34</div><div class="dl-date">Sep 11–12</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Paraty — 2 days <span class="badge badge-must">Romantic stop</span></div>
+        <div class="day-text">
+          <p>Colonial town with cobblestone streets, whitewashed churches, cars banned in the historic centre. Atlantic forest behind, ocean in front.</p>
+          <p><strong>Day 1:</strong> Walk the old town, kayak in the bay, cachaça tasting.</p>
+          <p><strong>Day 2:</strong> Boat trip to secluded bay beaches (~$15 shared schooner).</p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">42–45</div><div class="day-date">Sep 20–23</div></div>
-    <div class="day-body">
-      <div class="day-location">Arraial do Cabo — 4 days <span class="must-badge">Best beach stretch</span> <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity">
-        <p>The "Brazilian Caribbean" — crystal-clear turquoise water, white dunes, small fishing village, completely underdeveloped. September is the sweet spot: 24°C, empty beaches.</p>
-        <p><strong>Day 1 (Sep 20):</strong> Settle in. <strong>Praia dos Anjos</strong> (calm bay, local fishing port). Evening walk through the village.</p>
-        <p><strong>Day 2 (Sep 21):</strong> Boat tour — <strong>Pontal do Atalaia</strong> (white dunes, turquoise water), <strong>Praia do Forno</strong>, cave snorkeling. ~$20 shared boat.</p>
-        <p><strong>Day 3 (Sep 22):</strong> Hike to <strong>Atalaia viewpoint</strong> — one of the best coastal views in Brazil. Afternoon at <strong>Praia Grande</strong> (long, calm, empty in September).</p>
-        <p><strong>Day 4 (Sep 23):</strong> Diving (excellent here — cold Falkland currents bring rich marine life) if certified. Otherwise kayak the coast, relax, last swim.</p>
+    <div class="transit-row">
+      <div class="transit-icon-col">⛵</div>
+      <div class="transit-info">
+        <div class="transit-route">Paraty → Angra dos Reis → Ilha Grande</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus + ferry</span>
+          <span class="ttag ttag-dur">⏱ ~3h total</span>
+          <span class="ttag ttag-cost">💰 ~$15</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="transit-strip">
-    <div class="transit-label-col">🚌</div>
-    <div class="transit-body">
-      <div class="transit-route">Arraial do Cabo → Rio de Janeiro</div>
-      <div class="transit-pills">
-        <span class="t-pill mode">Bus · via Cabo Frio</span>
-        <span class="t-pill dur">⏱ ~3h</span>
-        <span class="t-pill cost">💰 ~$10–12 each</span>
+    <div class="day-row ac-bra">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">35–38</div><div class="dl-date">Sep 13–16</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Ilha Grande — 4 days <span class="badge badge-must">Best beach stop</span></div>
+        <div class="day-text">
+          <p>Car-free island with Atlantic rainforest. September = 24°C, uncrowded.</p>
+          <p><strong>Day 1:</strong> Hike to <strong>Lopes Mendes</strong> (90 min through forest, one of Brazil's top beaches).</p>
+          <p><strong>Day 2:</strong> Lagoa Verde boat tour + snorkeling.</p>
+          <p><strong>Day 3:</strong> Hike Pico do Papagaio (980m, views over the whole island).</p>
+          <p><strong>Day 4:</strong> Final swim at Abraão beach, pack for Rio.</p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">46–47</div><div class="day-date">Sep 24–25</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio — nature + adventure <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity">
-        <p><strong>Sep 24:</strong> <strong>Tijuca National Park</strong> — hike Pedra da Gávea (hard, 4–5h, jaw-dropping city views) or Pico da Tijuca (easier, 3h). Finish via Cascatinha Taunay waterfall.</p>
-        <p><strong>Sep 25:</strong> Tandem <strong>hang gliding from Pedra Bonita</strong> — 10-min flight over the city, landing on São Conrado beach. ~$120/person, no experience needed. One of the best things you'll do on the whole trip. Book online ahead (Just Fly or Delta Flight operators).</p>
+    <div class="transit-row">
+      <div class="transit-icon-col">⛵</div>
+      <div class="transit-info">
+        <div class="transit-route">Ilha Grande → Rio de Janeiro</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Ferry + bus</span>
+          <span class="ttag ttag-dur">⏱ ~3h</span>
+          <span class="ttag ttag-cost">💰 ~$15</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">48–49</div><div class="day-date">Sep 26–27</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio — beaches + free days <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity">
-        <p><strong>Sep 26:</strong> Full beach day at <strong>Ipanema</strong>. Arrive before 10am for a good spot. Walk to <strong>Arpoador</strong> at sunset — locals clap when the sun hits the water. Genuinely lovely moment.</p>
-        <p><strong>Sep 27:</strong> Jardim Botânico (8,000 species, royal palm avenue). Museu do Amanhã at the renovated port, or day trip to <strong>Búzios</strong> (3h bus, 23 beaches, good restaurants — relaxed and beautiful).</p>
+  <!-- ═══ RIO ═══ -->
+  <div id="s-rio" class="country-section">
+    <div class="country-header">
+      <div class="ch-left">
+        <span class="ch-flag">🌴</span>
+        <div class="ch-text">
+          <div class="ch-title">Rio de Janeiro + Arraial do Cabo</div>
+          <div class="ch-subtitle">10 days together</div>
+        </div>
+      </div>
+      <div class="ch-right">
+        <span class="ch-dates">Sep 17–29 · Fly home Sep 29</span>
+        <span class="weather-pill">✓ Best time of year</span>
+      </div>
+    </div>
+
+    <!-- GF ARRIVAL BANNER -->
+    <div class="gf-banner">
+      <div class="gf-banner-icon">✈️💕</div>
+      <div>
+        <div class="gf-banner-title">She arrives — Sep 17</div>
+        <div class="gf-banner-body">She flies into Rio (GIG or SDU). You're coming from Ilha Grande. Meet in Ipanema — check into <strong>Leblon or Ipanema</strong> (safer and more relaxed than Copacabana for the two of you). Plan: Rio highlights → Arraial do Cabo for 4 beach days → back to Rio → fly home together Sep 29.</div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">39–40</div><div class="dl-date">Sep 17–18</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rio — arrive + landmarks <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text">
+          <p><strong>Sep 17:</strong> Meet in Ipanema. Sunset on the beach. Dinner at <strong>Garota de Ipanema</strong> — the bar that inspired the song.</p>
+          <p><strong>Sep 18:</strong> Morning <strong>Christ the Redeemer</strong> (book timed entry online). Afternoon <strong>Sugarloaf Mountain</strong> cable car. Sunset over Guanabara Bay.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">41</div><div class="dl-date">Sep 19</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rio — Santa Teresa + Lapa <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text"><p>Tram to <strong>Santa Teresa</strong> — galleries, great coffee, city views. <strong>Selarón Steps</strong>. Afternoon Ipanema beach. Evening: <strong>Lapa</strong> — live samba clubs, outdoor bar street. Go Thu–Sat.</p></div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Rio → Arraial do Cabo</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus · change at Cabo Frio</span>
+          <span class="ttag ttag-dur">⏱ ~3h</span>
+          <span class="ttag ttag-cost">💰 ~$10–12 each</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">42–45</div><div class="dl-date">Sep 20–23</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Arraial do Cabo — 4 days <span class="badge badge-must">Best beach stretch</span> <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text">
+          <p>The "Brazilian Caribbean" — crystal-clear turquoise water, white dunes, small fishing village. September: 24°C, empty beaches.</p>
+          <p><strong>Day 1 (Sep 20):</strong> <strong>Praia dos Anjos</strong>, evening in the fishing village.</p>
+          <p><strong>Day 2 (Sep 21):</strong> Boat tour — <strong>Pontal do Atalaia</strong>, <strong>Praia do Forno</strong>, cave snorkeling. ~$20.</p>
+          <p><strong>Day 3 (Sep 22):</strong> Hike to <strong>Atalaia viewpoint</strong> — one of the best coastal views in Brazil. Afternoon at <strong>Praia Grande</strong>.</p>
+          <p><strong>Day 4 (Sep 23):</strong> Diving (excellent, cold Falkland currents) or kayak the coast.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="transit-row">
+      <div class="transit-icon-col">🚌</div>
+      <div class="transit-info">
+        <div class="transit-route">Arraial do Cabo → Rio de Janeiro</div>
+        <div class="transit-tags">
+          <span class="ttag ttag-mode">Bus · via Cabo Frio</span>
+          <span class="ttag ttag-dur">⏱ ~3h</span>
+          <span class="ttag ttag-cost">💰 ~$10–12 each</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">46–47</div><div class="dl-date">Sep 24–25</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rio — Tijuca + hang gliding <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text">
+          <p><strong>Sep 24:</strong> <strong>Tijuca National Park</strong> — Pedra da Gávea hike (hard, 4–5h, jaw-dropping views) or Pico da Tijuca (easier, 3h).</p>
+          <p><strong>Sep 25:</strong> Tandem <strong>hang gliding from Pedra Bonita</strong> — 10-min flight over the city landing on São Conrado beach. ~$120/person. Book ahead. One of the best things you'll do anywhere.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Days</div><div class="dl-num">48–49</div><div class="dl-date">Sep 26–27</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rio — beaches + free days <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text">
+          <p><strong>Sep 26:</strong> Full day at <strong>Ipanema</strong>. Walk to <strong>Arpoador</strong> at sunset — locals clap when the sun hits the water.</p>
+          <p><strong>Sep 27:</strong> Jardim Botânico, Museu do Amanhã, or day trip to <strong>Búzios</strong> (3h, 23 beaches).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">50</div><div class="dl-date">Sep 28</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Rio — last evening <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text"><p>Slow morning in Leblon. Last-minute cachhaça and coffee shopping. Nice dinner in Ipanema.</p></div>
+      </div>
+    </div>
+
+    <div class="day-row ac-rio">
+      <div class="day-label-col"><div class="dl-tag">Day</div><div class="dl-num">51</div><div class="dl-date">Sep 29</div></div>
+      <div class="day-body-col">
+        <div class="day-place">Fly home 🏠 <span class="badge badge-gf">Together ♥</span></div>
+        <div class="day-text"><p>Depart from GIG (Galeão). Allow 3h — traffic can be brutal. Final morning: coffee and pão de queijo at any padaria on Ipanema.</p></div>
       </div>
     </div>
   </div>
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">50</div><div class="day-date">Sep 28</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio — buffer / last day <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity"><p>Free buffer. Use for anything you missed, a slow morning in Leblon, or last-minute shopping for cachhaça and coffee. Evening: nice dinner in Leblon or Ipanema.</p></div>
-    </div>
-  </div>
+  </div><!-- /schedule-main -->
 
-  <div class="day-block c-rio">
-    <div class="day-label"><div class="day-tag">Day</div><div class="day-num">51</div><div class="day-date">Sep 29</div></div>
-    <div class="day-body">
-      <div class="day-location">Rio — fly home 🏠 <span class="gf-badge">With girlfriend</span></div>
-      <div class="day-activity"><p>Fly from GIG (Galeão). Allow 3h before departure — traffic can be brutal. Final morning: coffee and pão de queijo at any padaria on Ipanema.</p></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════ FOOTER ══════════ -->
-<div class="footer">
-  <div class="footer-title">Essentials</div>
-  <div class="footer-grid">
-
-    <div class="footer-item">
-      <div class="footer-item-label">Estimated total (excl. intercontinental flights)</div>
-      <div class="footer-item-val">€4,200–5,200 solo · +~€800–900 shared during Rio/Arraial</div>
-    </div>
-
-    <div class="footer-item">
-      <div class="footer-item-label">Daily spend by country</div>
-      <div class="footer-item-val">🇨🇴 ~€55 · 🇵🇪 ~€75 · 🇧🇴 ~€45 · 🇧🇷 ~€85–100</div>
-    </div>
-
-    <div class="footer-item">
-      <div class="footer-item-label" style="color:var(--rio)">Book before leaving home</div>
-      <div class="footer-item-val" style="font-size:12.5px;line-height:1.8">
-        ① Salkantay Trek (Cusco agency or online)<br>
-        ② Machu Picchu entry — machupicchu.gob.pe<br>
-        ③ Inka Express bus Cusco → Puno<br>
-        ④ Christ the Redeemer timed entry<br>
-        ⑤ Hang gliding Rio — Just Fly or Delta Flight
+  <!-- FOOTER -->
+  <div class="schedule-footer">
+    <div class="sf-title">Essentials</div>
+    <div class="sf-grid">
+      <div class="sf-card">
+        <div class="sf-card-label">Estimated total (excl. flights)</div>
+        <div class="sf-card-val">€4,200–5,200 solo · +~€900 shared in Rio/Arraial</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-label">Daily spend by country</div>
+        <div class="sf-card-val">🇨🇴 ~€55 · 🇵🇪 ~€75 · 🇧🇴 ~€45 · 🇧🇷 ~€85–100</div>
+      </div>
+      <div class="sf-card" style="border-color: rgba(181,43,43,.3)">
+        <div class="sf-card-label" style="color:var(--rio)">Book before leaving home</div>
+        <div class="sf-card-val">① Salkantay Trek<br>② Machu Picchu entry — machupicchu.gob.pe<br>③ Inka Express bus Cusco → Puno<br>④ Christ the Redeemer timed entry<br>⑤ Hang gliding Rio — Just Fly or Delta Flight</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-label">Altitude</div>
+        <div class="sf-card-val">Cusco 3,400m → La Paz 3,600m → Uyuni 3,700m → Rainbow Mtn 5,200m. Ascend slowly. Coca tea. Diamox OTC in Peru/Bolivia.</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-label">Language</div>
+        <div class="sf-card-val">Tourist trail very manageable in English. Bolivia off-trail harder. Brazil = Portuguese. Download Google Translate offline for both.</div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-card-label">Visas + health</div>
+        <div class="sf-card-val">Most EU passports: visa-free all stops. Yellow fever vaccine recommended. Check Brazil e-visa if US/CA/AU passport.</div>
       </div>
     </div>
-
-    <div class="footer-item">
-      <div class="footer-item-label">Altitude</div>
-      <div class="footer-item-val" style="font-size:12.5px;line-height:1.7">Cusco 3,400m → La Paz 3,600m → Uyuni 3,700m → Rainbow Mountain 5,200m. Ascend slowly. Coca tea works. Diamox available OTC in Peru and Bolivia.</div>
-    </div>
-
-    <div class="footer-item">
-      <div class="footer-item-label">Language</div>
-      <div class="footer-item-val" style="font-size:12.5px;line-height:1.7">Tourist trail (hostels, tours, Cusco, Machu Picchu) very manageable in English. Bolivia off-trail is harder. Brazil = Portuguese. Download Google Translate offline for both.</div>
-    </div>
-
-    <div class="footer-item">
-      <div class="footer-item-label">Visas + health</div>
-      <div class="footer-item-val" style="font-size:12.5px;line-height:1.7">Most EU passports: visa-free all stops. Yellow fever vaccine recommended before departure (required at some Brazil entry points). Check Brazil e-visa if US/CA/AU passport.</div>
-    </div>
-
   </div>
-</div>
 
-</div>
+</div><!-- /view-schedule -->
+
+<script>
+function showSchedule(section) {
+  document.getElementById('view-landing').style.display = 'none';
+  document.getElementById('view-schedule').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (section) {
+    setTimeout(() => {
+      const el = document.getElementById('s-' + section);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+}
+
+function showLanding() {
+  document.getElementById('view-schedule').style.display = 'none';
+  document.getElementById('view-landing').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// Fade in hero bg once image loads
+const heroBg = document.getElementById('heroBg');
+const img = new Image();
+img.onload = () => heroBg.classList.add('loaded');
+img.src = 'https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1600&q=80';
+</script>
 </body>
 </html>
